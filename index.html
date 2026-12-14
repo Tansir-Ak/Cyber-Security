@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam &amp; Link Checker | Cyber Security Awareness Platform</title>
+  <link rel="stylesheet" href="ui-ux/style.css">
+  <!-- Classic defer scripts (no ES modules) so opening index.html directly works offline -->
+  <script defer src="data/rules.js"></script>
+  <script defer src="engine/analyzer.js"></script>
+  <script defer src="ui-ux/ui.js"></script>
+</head>
+<body>
+  <!-- Consistent top navigation bar shared across all pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" fill="rgba(59,130,246,0.25)" />
+          <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>
+          <span class="brand-title">CyberGuard India</span>
+          <span class="brand-subtitle">Phishing, Digital Arrest &amp; Malicious App Awareness</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html" aria-current="page">Checker</a>
+        <a class="nav-link" href="pages/awareness.html">Awareness</a>
+        <a class="nav-link" href="pages/quiz.html">Quiz</a>
+        <a class="nav-link" href="pages/help.html">Emergency Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card page-intro">
+      <h1>Check a Suspicious Message or Link</h1>
+      <p>
+        Paste any SMS, WhatsApp/Telegram message, email, or website link to inspect it for
+        phishing patterns, digital arrest claims, malicious app prompts, and deceptive URLs.
+      </p>
+      <span class="privacy-pill">
+        100% browser-only check — your text is never saved, sent, or opened
+      </span>
+    </section>
+
+    <section class="card" aria-labelledby="checker-heading">
+      <h2 id="checker-heading" class="hidden">Message and Link Checker Form</h2>
+
+      <form id="checker-form" novalidate>
+        <label for="suspicious-input" class="input-label">
+          Paste SMS, email text, or link here:
+        </label>
+        <textarea
+          id="suspicious-input"
+          class="input-textarea"
+          rows="6"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Example: URGENT: Your bank KYC expires today. Update at http://sbi-kyc-verify.xyz or share your OTP..."
+        ></textarea>
+
+        <p class="input-hint">
+          Any links found inside your text are shown as plain text only (never clickable).
+          The 0–100 score is an automated indication, not a guarantee.
+        </p>
+
+        <div class="button-row">
+          <button type="submit" id="check-btn" class="btn btn-primary">Check</button>
+          <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+        </div>
+
+        <div class="sample-bar">
+          <span class="sample-label">Try a demo example:</span>
+          <button type="button" class="btn-sample" data-sample="phishing">Phishing SMS</button>
+          <button type="button" class="btn-sample" data-sample="digital_arrest">Digital Arrest</button>
+          <button type="button" class="btn-sample" data-sample="genuine_otp">Genuine Bank OTP</button>
+        </div>
+      </form>
+
+      <div id="input-feedback" class="input-feedback hidden" role="alert"></div>
+    </section>
+
+    <!-- Results are populated dynamically by ui.js using textContent only -->
+    <div id="results-section" class="results-section hidden" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        Educational cyber awareness project. Risk scores are indications based on known patterns.
+        If fraud occurs, call <strong>1930</strong> or report at <strong>cybercrime.gov.in</strong>.
+      </p>
+      <div class="footer-links">
+        <a href="index.html">Checker</a>
+        <a href="pages/awareness.html">Awareness</a>
+        <a href="pages/quiz.html">Quiz</a>
+        <a href="pages/help.html">Emergency Help</a>
+        <a href="pages/test.html">Test Suite</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

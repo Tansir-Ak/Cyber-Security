@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Safety Quiz | Cyber Security Awareness Platform</title>
+  <link rel="stylesheet" href="../ui-ux/style.css">
+</head>
+<body>
+  <!-- Consistent top navigation bar shared across all pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" fill="rgba(59,130,246,0.25)" />
+          <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>
+          <span class="brand-title">CyberGuard India</span>
+          <span class="brand-subtitle">Phishing, Digital Arrest &amp; Malicious App Awareness</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Checker</a>
+        <a class="nav-link" href="awareness.html">Awareness</a>
+        <a class="nav-link active" href="quiz.html" aria-current="page">Quiz</a>
+        <a class="nav-link" href="help.html">Emergency Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card page-intro">
+      <h1>Cyber Safety Awareness Quiz (10 Questions)</h1>
+      <p>
+        Test your ability to spot phishing links, OTP traps, digital arrest scams, malicious
+        <code>.apk</code> files, and the right emergency steps.
+      </p>
+      <span class="privacy-pill">
+        Runs locally in your browser — your quiz answers are never saved or sent
+      </span>
+    </section>
+
+    <!-- Quiz question / summary card populated safely via textContent -->
+    <section id="quiz-stage" class="card" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        Educational cyber awareness project. Risk scores are indications based on known patterns.
+        If fraud occurs, call <strong>1930</strong> or report at <strong>cybercrime.gov.in</strong>.
+      </p>
+      <div class="footer-links">
+        <a href="../index.html">Checker</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="help.html">Emergency Help</a>
+        <a href="test.html">Test Suite</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Plain-JS 10-question cyber safety quiz.
+     * Uses document.createElement() and .textContent strictly (no innerHTML).
+     * Stores answers only in memory while the page is open.
+     */
+    (function () {
+      "use strict";
+
+      var QUIZ_QUESTIONS = [
+        {
+          topic: "Phishing SMS",
+          question:
+            "You receive an SMS: 'URGENT: Your SBI KYC expires today. Update at http://sbi-kyc-verify.xyz'. What is the main warning sign?",
+          options: [
+            "Genuine banks always use http:// with hyphenated .xyz domains for KYC.",
+            "It combines fake urgency with a look-alike domain (sbi-kyc-verify.xyz) instead of an official SBI domain.",
+            "SMS messages are always verified by your mobile carrier before delivery."
+          ],
+          correctIndex: 1,
+          explanation:
+            "Official SBI websites use domains like sbi.co.in or onlinesbi.sbi over HTTPS. Scammers add urgency ('expires today') and look-alike domains like sbi-kyc-verify.xyz to steal logins and OTPs."
+        },
+        {
+          topic: "OTP Warning Clause",
+          question:
+            "Your bank sends a login SMS: 'Your OTP is 482910. Never share this OTP with anyone.' Should you enter it anywhere if a caller asks?",
+          options: [
+            "Yes, if the caller says they are cancelling a wrong order.",
+            "Yes, if the caller reads out the last 4 digits of your card.",
+            "No. Only you use your OTP on the official website or app you opened yourself—never share it with anyone."
+          ],
+          correctIndex: 2,
+          explanation:
+            "A real OTP message reminds you never to share the OTP. Scammers pretend to help cancel orders or update KYC just to read that code from you."
+        },
+        {
+          topic: "UPI & QR Trap",
+          question:
+            "An online buyer sends you a QR code and says: 'Scan this and enter your UPI PIN to receive Rs. 2,500.' What happens if you enter your UPI PIN?",
+          options: [
+            "Rs. 2,500 is added to your bank account.",
+            "Money is deducted from YOUR account because a UPI PIN is only for sending/approving payments.",
+            "The QR code verifies your bank KYC."
+          ],
+          correctIndex: 1,
+          explanation:
+            "You NEVER need to scan a QR code or enter your UPI PIN to receive money. Entering a UPI PIN authorizes money leaving your account."
+        },
+        {
+          topic: "Deceptive URLs",
+          question:
+            "Look at the link: https://hdfcbank.com@verify-user.top/login — Which domain will your browser actually open?",
+          options: [
+            "hdfcbank.com",
+            "verify-user.top (browsers ignore everything before '@')",
+            "Both websites at the same time"
+          ],
+          correctIndex: 1,
+          explanation:
+            "In a URL containing '@', the part before '@' is treated as userinfo and ignored for routing—the actual destination server is the domain after '@' (verify-user.top)."
+        },
+        {
+          topic: "Digital Arrest Scam",
+          question:
+            "A person in uniform on a Skype video call claims to be from CBI, says a FedEx parcel with drugs uses your Aadhaar, and says you are under 'digital arrest'. What is true under Indian law?",
+          options: [
+            "Police and CBI regularly arrest citizens over Skype or WhatsApp video calls.",
+            "There is NO such thing as a 'digital arrest' under Indian law—disconnect immediately.",
+            "You must pay a verification deposit to clear your name before hanging up."
+          ],
+          correctIndex: 1,
+          explanation:
+            "Indian police, CBI, NCB, Customs, and courts never conduct arrests or bail/verification transfers over video calls. Hang up right away."
+        },
+        {
+          topic: "Digital Arrest Tactics",
+          question:
+            "Why do digital arrest scammers order victims: 'Do not disconnect the video call and do not tell your family or friends'?",
+          options: [
+            "Because video calls are legally required for court privacy.",
+            "To keep you isolated and panicked so nobody around you can point out the scam.",
+            "To improve mobile network quality."
+          ],
+          correctIndex: 1,
+          explanation:
+            "Scammers rely on secrecy and fear. Talking to a parent, roommate, teacher, or calling 1930 breaks the trap immediately."
+        },
+        {
+          topic: "Malicious APK",
+          question:
+            "An unknown WhatsApp contact sends a file named 'RTO_Challan_Photo.apk'. Why is opening it dangerous?",
+          options: [
+            "An .apk file is just a photo format used by traffic police.",
+            "An .apk is an Android app installer that bypasses Play Store checks and can steal SMS OTPs and banking logins.",
+            "WhatsApp automatically scans every .apk file so it cannot harm your phone."
+          ],
+          correctIndex: 1,
+          explanation:
+            "Files ending in .apk install Android applications. Traffic police and banks do not send .apk files on WhatsApp—only install apps from Google Play or Apple App Store."
+        },
+        {
+          topic: "Remote-Access Apps",
+          question:
+            "Someone claiming to be customer support asks you to install AnyDesk or TeamViewer QuickSupport and read out the 9-digit code. What does that give them?",
+          options: [
+            "Only your app version number.",
+            "Live view of your phone screen and remote control—allowing them to see OTPs and operate banking apps.",
+            "Temporary internet speed boost."
+          ],
+          correctIndex: 1,
+          explanation:
+            "Remote-access apps let another person watch your screen and tap buttons on your device. Never share pairing codes with callers or strangers."
+        },
+        {
+          topic: "Link Inspection",
+          question:
+            "Which of these website links looks like a genuine official Indian portal rather than a phishing trap?",
+          options: [
+            "http://45.88.12.9/netbanking",
+            "https://xn--sbi-update-9a.com",
+            "https://exam.portal.college.ac.in"
+          ],
+          correctIndex: 2,
+          explanation:
+            "Raw IP addresses (45.88.12.9) over http:// and punycode domains (xn--) are classic phishing signs, whereas .ac.in is an official Indian academic domain using HTTPS."
+        },
+        {
+          topic: "Emergency Help",
+          question:
+            "If you accidentally transferred money to a scammer in India, what should you do immediately?",
+          options: [
+            "Delete all chats so you feel less stressed and wait a week.",
+            "Stop contact and payments, save UTR/screenshots, call your bank, call 1930, and report at cybercrime.gov.in.",
+            "Pay a 'recovery agent' on Telegram to hack the money back."
+          ],
+          correctIndex: 1,
+          explanation:
+            "Fast action during the first few hours helps banks and cyber police freeze stolen funds. Beware of anyone online charging fees to 'recover' lost money."
+        }
+      ];
+
+      var state = {
+        currentIndex: 0,
+        answers: [], // stores selected index per question
+        locked: false
+      };
+
+      function createEl(tagName, className, textValue) {
+        var el = document.createElement(tagName);
+        if (className) {
+          el.className = className;
+        }
+        if (typeof textValue === "string") {
+          el.textContent = textValue;
+        }
+        return el;
+      }
+
+      function renderQuestion() {
+        var stage = document.getElementById("quiz-stage");
+        if (!stage) {
+          return;
+        }
+        stage.textContent = "";
+
+        var qIndex = state.currentIndex;
+        var item = QUIZ_QUESTIONS[qIndex];
+        var chosenIndex = state.answers[qIndex];
+        var isAnswered = typeof chosenIndex === "number";
+
+        // Progress bar + counter
+        var progressRow = createEl("div", "quiz-progress-row");
+        progressRow.appendChild(
+          createEl("span", "quiz-counter", "Question " + (qIndex + 1) + " of " + QUIZ_QUESTIONS.length)
+        );
+        progressRow.appendChild(createEl("span", "quiz-topic-badge", item.topic));
+        stage.appendChild(progressRow);
+
+        var track = createEl("div", "meter-track");
+        var fill = createEl("div", "meter-fill");
+        var pct = Math.round(((qIndex + (isAnswered ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100);
+        fill.style.width = pct + "%";
+        fill.style.backgroundColor = "var(--primary)";
+        track.appendChild(fill);
+        stage.appendChild(track);
+
+        // Question heading
+        stage.appendChild(createEl("h2", "quiz-question-text", item.question));
+
+        // Option buttons
+        var optionsBox = createEl("div", "quiz-options");
+        for (var i = 0; i < item.options.length; i++) {
+          var optBtn = createEl("button", "quiz-option", item.options[i]);
+          optBtn.setAttribute("type", "button");
+          optBtn.setAttribute("data-option-index", String(i));
+
+          if (isAnswered) {
+            optBtn.disabled = true;
+            if (i === item.correctIndex) {
+              optBtn.classList.add("quiz-option-correct");
+            } else if (i === chosenIndex) {
+              optBtn.classList.add("quiz-option-wrong");
+            }
+          } else {
+            optBtn.addEventListener("click", function () {
+              var picked = Number(this.getAttribute("data-option-index"));
+              state.answers[qIndex] = picked;
+              renderQuestion();
+            });
+          }
+
+          optionsBox.appendChild(optBtn);
+        }
+        stage.appendChild(optionsBox);
+
+        // Instant explanation feedback after selecting an answer
+        if (isAnswered) {
+          var isCorrect = chosenIndex === item.correctIndex;
+          var feedback = createEl(
+            "div",
+            "quiz-feedback " + (isCorrect ? "quiz-feedback-correct" : "quiz-feedback-wrong")
+          );
+          feedback.appendChild(
+            createEl(
+              "span",
+              "quiz-feedback-title",
+              isCorrect ? "Correct!" : "Not quite — here is what to know:"
+            )
+          );
+          feedback.appendChild(document.createTextNode(item.explanation));
+          stage.appendChild(feedback);
+
+          var actions = createEl("div", "quiz-actions");
+          var nextBtn = createEl(
+            "button",
+            "btn btn-primary",
+            qIndex < QUIZ_QUESTIONS.length - 1 ? "Next Question ->" : "See Final Score"
+          );
+          nextBtn.setAttribute("type", "button");
+          nextBtn.id = "quiz-next-btn";
+          nextBtn.addEventListener("click", function () {
+            if (qIndex < QUIZ_QUESTIONS.length - 1) {
+              state.currentIndex += 1;
+              renderQuestion();
+            } else {
+              renderSummary();
+            }
+          });
+          actions.appendChild(nextBtn);
+          stage.appendChild(actions);
+        }
+      }
+
+      function renderSummary() {
+        var stage = document.getElementById("quiz-stage");
+        if (!stage) {
+          return;
+        }
+        stage.textContent = "";
+
+        var correctCount = 0;
+        for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+          if (state.answers[i] === QUIZ_QUESTIONS[i].correctIndex) {
+            correctCount++;
+          }
+        }
+
+        var scorePercent = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+        var bannerClass = "level-low";
+        var encouragement = "Great awareness! Keep verifying suspicious messages before acting.";
+        if (correctCount <= 4) {
+          bannerClass = "level-high";
+          encouragement =
+            "Good practice run! Review the Awareness Guide and Emergency Help steps to sharpen your scam-spotting skills.";
+        } else if (correctCount <= 7) {
+          bannerClass = "level-medium";
+          encouragement =
+            "Solid start! Check the explanations below for the questions you missed.";
+        }
+
+        var summaryBox = createEl("div", "score-summary " + bannerClass);
+        var header = createEl("div", "score-header");
+        var numGroup = createEl("div", "score-number-group");
+        numGroup.appendChild(createEl("span", "score-value", String(correctCount)));
+        numGroup.appendChild(
+          createEl("span", "score-max", "/ " + QUIZ_QUESTIONS.length + " Correct (" + scorePercent + "%)")
+        );
+        header.appendChild(numGroup);
+        header.appendChild(createEl("span", "level-badge", "Quiz Complete"));
+        summaryBox.appendChild(header);
+        summaryBox.appendChild(createEl("p", "score-summary-text", encouragement));
+        stage.appendChild(summaryBox);
+
+        var actions = createEl("div", "quiz-actions");
+        var retakeBtn = createEl("button", "btn btn-primary", "Retake Quiz");
+        retakeBtn.setAttribute("type", "button");
+        retakeBtn.id = "quiz-retake-btn";
+        retakeBtn.addEventListener("click", function () {
+          state.currentIndex = 0;
+          state.answers = [];
+          renderQuestion();
+        });
+        actions.appendChild(retakeBtn);
+
+        var awarenessLink = createEl("a", "btn btn-secondary", "Review Awareness Guide");
+        awarenessLink.setAttribute("href", "awareness.html");
+        actions.appendChild(awarenessLink);
+
+        var checkerLink = createEl("a", "btn btn-secondary", "Open Scam Checker");
+        checkerLink.setAttribute("href", "../index.html");
+        actions.appendChild(checkerLink);
+        stage.appendChild(actions);
+
+        // Full review of all 10 questions
+        stage.appendChild(createEl("h2", "findings-section-title", "Answer Review"));
+        var reviewList = createEl("ul", "quiz-review-list");
+
+        for (var j = 0; j < QUIZ_QUESTIONS.length; j++) {
+          var q = QUIZ_QUESTIONS[j];
+          var userPick = state.answers[j];
+          var wasRight = userPick === q.correctIndex;
+
+          var li = createEl(
+            "li",
+            "quiz-review-item " + (wasRight ? "review-correct" : "review-wrong")
+          );
+          li.appendChild(createEl("p", "quiz-review-q", j + 1 + ". [" + q.topic + "] " + q.question));
+          li.appendChild(
+            createEl(
+              "p",
+              "quiz-review-meta",
+              "Your answer: " +
+                (typeof userPick === "number" ? q.options[userPick] : "Unanswered") +
+                (wasRight ? " (Correct)" : " (Incorrect)")
+            )
+          );
+          if (!wasRight) {
+            li.appendChild(
+              createEl("p", "quiz-review-meta", "Correct answer: " + q.options[q.correctIndex])
+            );
+          }
+          li.appendChild(createEl("p", "quiz-review-meta", q.explanation));
+          reviewList.appendChild(li);
+        }
+
+        stage.appendChild(reviewList);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        renderQuestion();
+      });
+    })();
+  </script>
+</body>
+</html>
