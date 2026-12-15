@@ -1,0 +1,50 @@
+/* ==========================================================================
+   css/print.css — Clean Print / PDF Save Stylesheet
+   Hides side navigation, interactive controls, and disables animations.
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  .side-panel,
+  .mobile-topbar,
+  .drawer-backdrop,
+  .hero-bg-layer,
+  .mode-tabs,
+  .button-row,
+  .sample-bar,
+  .why-toggle-btn,
+  .result-actions-row,
+  .ocr-section,
+  .btn,
+  .filter-group {
+    display: none !important;
+  }
+
+  .main-shell {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+
+  .card,
+  .result-card,
+  .why-panel {
+    display: block !important;
+    border: 1px solid #999999 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-inside: avoid;
+  }
+}

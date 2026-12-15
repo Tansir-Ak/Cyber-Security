@@ -1,0 +1,431 @@
+/* ==========================================================================
+   css/animations.css — ANIMATION FOUNDATION.
+   Pure CSS animations and transitions using ONLY transform and opacity.
+   Durations: 200-600ms ease-out for interactive/entrance motion.
+   Only ONE continuous looping animation per page (the hero background layer).
+   All motion respects @media (prefers-reduced-motion: reduce).
+   ========================================================================== */
+
+:root {
+  --anim-fast: 200ms;
+  --anim-base: 320ms;
+  --anim-slow: 520ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Decorative low-contrast hero background shapes (never blocks clicks or reading) */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card > *:not(.hero-bg-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-shape {
+  position: absolute;
+  border-radius: 999px;
+  background-color: var(--primary);
+  opacity: 0.06;
+}
+
+.hero-shape-one {
+  width: 220px;
+  height: 220px;
+  top: -75px;
+  right: -55px;
+}
+
+.hero-shape-two {
+  width: 140px;
+  height: 140px;
+  bottom: -55px;
+  right: 120px;
+}
+
+/* Sidebar link left highlight bar (uses transform: scaleX, zero layout shift) */
+.side-nav-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.side-nav-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 4px;
+  border-radius: 999px;
+  background-color: #7dd3fc;
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+}
+
+.side-nav-link:hover::before,
+.side-nav-link:focus-visible::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.side-nav-link.active::before {
+  background-color: var(--primary);
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Progress / risk meter bars always fill from left via transform: scaleX */
+.meter-fill,
+.quiz-progress-fill {
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Scroll reveal defaults to visible until reveal.js activates progressive enhancement */
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Motion Rules (Enabled ONLY when user allows motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page entrance and exit fade */
+  .page-enter {
+    animation: cgPageFadeIn var(--anim-base) var(--ease-out) both;
+  }
+
+  .page-exit {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--anim-fast) var(--ease-out),
+      transform var(--anim-fast) var(--ease-out);
+  }
+
+  /* Hero headline & intro staggered entrance */
+  .hero-anim-1 {
+    animation: cgSlideUpFade var(--anim-base) var(--ease-out) 60ms both;
+  }
+
+  .hero-anim-2 {
+    animation: cgSlideUpFade var(--anim-base) var(--ease-out) 140ms both;
+  }
+
+  .hero-anim-3 {
+    animation: cgSlideUpFade var(--anim-base) var(--ease-out) 220ms both;
+  }
+
+  /* Single continuous looping animation per page: gentle hero background drift */
+  .hero-bg-layer {
+    animation: cgHeroFloat 10s ease-in-out infinite alternate;
+  }
+
+  /* Shared scroll reveal transition (controlled once by js/ui/reveal.js) */
+  .reveal-ready .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity var(--anim-base) var(--ease-out),
+      transform var(--anim-base) var(--ease-out);
+  }
+
+  .reveal-ready .reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Sidebar hover bar & mobile slide-in drawer + backdrop */
+  .side-nav-link::before {
+    transition: transform var(--anim-fast) var(--ease-out),
+      opacity var(--anim-fast) var(--ease-out);
+  }
+
+  .side-panel {
+    transition: transform var(--anim-base) var(--ease-out);
+  }
+
+  .drawer-backdrop {
+    transition: opacity var(--anim-fast) var(--ease-out);
+  }
+
+  /* Buttons and sample chips lift & press using transform only */
+  .btn,
+  .btn-sample {
+    transition: transform var(--anim-fast) var(--ease-out);
+  }
+
+  .btn:hover,
+  .btn-sample:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active,
+  .btn-sample:active {
+    transform: translateY(1px);
+  }
+
+  /* Smooth meter bar fill via scaleX */
+  .meter-fill,
+  .quiz-progress-fill {
+    transition: transform var(--anim-slow) var(--ease-out);
+  }
+
+  /* Reusable one-shot utility animation classes (200-600ms ease-out) */
+  .anim-slide-up {
+    animation: cgSlideUpFade var(--anim-base) var(--ease-out) both;
+  }
+
+  .anim-fade-in {
+    animation: cgFadeIn var(--anim-base) var(--ease-out) both;
+  }
+
+  .anim-pop-once {
+    animation: cgPopOnce var(--anim-base) var(--ease-out) 1 both;
+  }
+
+  .anim-gentle-shake {
+    animation: cgGentleShake var(--anim-slow) var(--ease-out) 1 both;
+  }
+
+  .anim-expand {
+    animation: cgExpandReveal var(--anim-base) var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal-ready .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+
+  .timeline-progress {
+    transform: scaleY(1) !important;
+  }
+
+  .flip-card-inner,
+  .flip-card.is-flipped .flip-card-inner {
+    transform: none !important;
+  }
+
+  .flip-front,
+  .flip-back {
+    position: static !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+  }
+
+  .checkmark-stroke {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   Keyframes (transform and opacity only — zero duplicates)
+   ========================================================================== */
+@keyframes cgPageFadeIn {
+  from {
+    opacity: 0.92;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cgSlideUpFade {
+  from {
+    opacity: 0.92;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cgFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cgHeroFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-10px, 8px, 0);
+  }
+}
+
+@keyframes cgPopOnce {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cgGentleShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes cgExpandReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phase 4 Checker Animations (strictly transform/opacity, reduced-motion safe)
+   -------------------------------------------------------------------------- */
+@keyframes cgSpinOnce {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cgIconWiggle {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  55% {
+    transform: rotate(9deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cgCheckDraw {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-sample,
+  .mode-tab,
+  .why-toggle-btn,
+  .flip-card-inner,
+  .timeline-progress {
+    transition: transform var(--anim-fast) var(--ease-out),
+      opacity var(--anim-fast) var(--ease-out);
+  }
+
+  .btn-sample:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-sample:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .btn-spinner {
+    animation: cgSpinOnce 440ms linear 1 both;
+    transform-origin: center;
+  }
+
+  .anim-stagger-item {
+    opacity: 0;
+    animation: cgSlideUpFade var(--anim-base) var(--ease-out) both;
+    animation-delay: calc(var(--stagger-index, 0) * 80ms);
+  }
+
+  .hl-mark {
+    animation: cgFadeIn var(--anim-base) var(--ease-out) both;
+    animation-delay: 120ms;
+  }
+
+  .why-panel.open {
+    transform-origin: top center;
+    animation: cgExpandReveal var(--anim-fast) var(--ease-out) both;
+  }
+
+  .timeline-progress {
+    transform-origin: top center;
+    transform: scaleY(var(--timeline-progress, 0.2));
+  }
+
+  .flip-card-inner {
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.is-flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .warn-wiggle-icon:hover {
+    animation: cgIconWiggle 360ms var(--ease-out) 1;
+    transform-origin: center;
+  }
+
+  .checkmark-stroke {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+  }
+
+  .step-card.is-revealed .checkmark-stroke {
+    animation: cgCheckDraw 420ms var(--ease-out) 120ms both;
+  }
+}

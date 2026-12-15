@@ -1,106 +1,252 @@
 <!DOCTYPE html>
+<!-- index.html: Home & Scam/Link Checker page (loads checkerEntry.js only) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scam &amp; Link Checker | Cyber Security Awareness Platform</title>
-  <link rel="stylesheet" href="ui-ux/style.css">
-  <!-- Classic defer scripts (no ES modules) so opening index.html directly works offline -->
-  <script defer src="data/rules.js"></script>
-  <script defer src="engine/analyzer.js"></script>
-  <script defer src="ui-ux/ui.js"></script>
+  <title>Check Message | CyberGuard India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3042'/%3E%3Cpath d='M32 10L12 18v15c0 13.5 8.5 25.5 20 29 11.5-3.5 20-15.5 20-29V18L32 10z' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script type="module" src="js/pages/checkerEntry.js"></script>
 </head>
-<body>
-  <!-- Consistent top navigation bar shared across all pages -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" fill="rgba(59,130,246,0.25)" />
-          <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span>
-          <span class="brand-title">CyberGuard India</span>
-          <span class="brand-subtitle">Phishing, Digital Arrest &amp; Malicious App Awareness</span>
-        </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Main navigation">
-        <a class="nav-link active" href="index.html" aria-current="page">Checker</a>
-        <a class="nav-link" href="pages/awareness.html">Awareness</a>
-        <a class="nav-link" href="pages/quiz.html">Quiz</a>
-        <a class="nav-link" href="pages/help.html">Emergency Help</a>
-      </nav>
-    </div>
+<body data-page="checker">
+  <header class="mobile-topbar">
+    <button
+      type="button"
+      id="menu-toggle-btn"
+      class="menu-toggle-btn"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="side-panel"
+    >
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <span class="mobile-brand-title">CyberGuard India</span>
   </header>
 
-  <main class="container main-content">
-    <section class="card page-intro">
-      <h1>Check a Suspicious Message or Link</h1>
-      <p>
-        Paste any SMS, WhatsApp/Telegram message, email, or website link to inspect it for
-        phishing patterns, digital arrest claims, malicious app prompts, and deceptive URLs.
-      </p>
-      <span class="privacy-pill">
-        100% browser-only check — your text is never saved, sent, or opened
-      </span>
-    </section>
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
-    <section class="card" aria-labelledby="checker-heading">
-      <h2 id="checker-heading" class="hidden">Message and Link Checker Form</h2>
+  <div class="app-shell">
+    <aside id="side-panel" class="side-panel" aria-label="Primary sidebar">
+      <div class="side-panel-top">
+        <a class="brand-link" href="index.html">
+          <svg class="brand-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>
+            <span class="brand-name">CyberGuard India</span>
+            <span class="brand-tagline">Spot scams calmly before you click or pay</span>
+          </span>
+        </a>
 
-      <form id="checker-form" novalidate>
-        <label for="suspicious-input" class="input-label">
-          Paste SMS, email text, or link here:
-        </label>
-        <textarea
-          id="suspicious-input"
-          class="input-textarea"
-          rows="6"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="Example: URGENT: Your bank KYC expires today. Update at http://sbi-kyc-verify.xyz or share your OTP..."
-        ></textarea>
-
-        <p class="input-hint">
-          Any links found inside your text are shown as plain text only (never clickable).
-          The 0–100 score is an automated indication, not a guarantee.
-        </p>
-
-        <div class="button-row">
-          <button type="submit" id="check-btn" class="btn btn-primary">Check</button>
-          <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
-        </div>
-
-        <div class="sample-bar">
-          <span class="sample-label">Try a demo example:</span>
-          <button type="button" class="btn-sample" data-sample="phishing">Phishing SMS</button>
-          <button type="button" class="btn-sample" data-sample="digital_arrest">Digital Arrest</button>
-          <button type="button" class="btn-sample" data-sample="genuine_otp">Genuine Bank OTP</button>
-        </div>
-      </form>
-
-      <div id="input-feedback" class="input-feedback hidden" role="alert"></div>
-    </section>
-
-    <!-- Results are populated dynamically by ui.js using textContent only -->
-    <div id="results-section" class="results-section hidden" aria-live="polite"></div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-note">
-        Educational cyber awareness project. Risk scores are indications based on known patterns.
-        If fraud occurs, call <strong>1930</strong> or report at <strong>cybercrime.gov.in</strong>.
-      </p>
-      <div class="footer-links">
-        <a href="index.html">Checker</a>
-        <a href="pages/awareness.html">Awareness</a>
-        <a href="pages/quiz.html">Quiz</a>
-        <a href="pages/help.html">Emergency Help</a>
-        <a href="pages/test.html">Test Suite</a>
+        <button
+          type="button"
+          id="drawer-close-btn"
+          class="drawer-close-btn"
+          aria-label="Close navigation menu"
+        >
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
+
+      <nav class="side-nav" aria-label="Main pages">
+        <a class="side-nav-link active" href="index.html" aria-current="page">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+          </svg>
+          <span>Check Message</span>
+        </a>
+
+        <a class="side-nav-link" href="awareness.html#phishing">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" />
+          </svg>
+          <span>Phishing</span>
+        </a>
+
+        <a class="side-nav-link" href="awareness.html#digital-arrest">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Digital Arrest Scams</span>
+        </a>
+
+        <a class="side-nav-link" href="awareness.html#malicious-apps">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <path d="M12 18h.01" stroke-linecap="round" />
+          </svg>
+          <span>Malicious Apps</span>
+        </a>
+
+        <a class="side-nav-link" href="awareness.html#safety-tips">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Safety Tips</span>
+        </a>
+
+        <a class="side-nav-link" href="help.html">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke-linecap="round" />
+            <path d="M12 17h.01" stroke-linecap="round" />
+          </svg>
+          <span>Get Help</span>
+        </a>
+      </nav>
+
+      <div class="side-panel-footer">
+        <a class="side-utility-link" href="learn.html">Learning Hub</a>
+        <a class="side-utility-link" href="quiz.html">Practice Quiz (10 Qs)</a>
+        <a class="side-utility-link" href="emergency.html">Safety Tools &amp; Emergency</a>
+        <a class="side-utility-link" href="how-it-works.html">How It Works &amp; Sources</a>
+        <a class="side-utility-link" href="test.html">Test Suite (20 Cases)</a>
+        <p class="side-helpline-note">
+          Fraud helpline: Call <strong>1930</strong> or report at <strong>cybercrime.gov.in</strong>
+        </p>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <main class="main-container page-enter">
+        <section class="card hero-card">
+          <div class="hero-bg-layer" aria-hidden="true">
+            <span class="hero-shape hero-shape-one"></span>
+            <span class="hero-shape hero-shape-two"></span>
+          </div>
+          <span class="hero-welcome hero-anim-1">Welcome! You're in the right place.</span>
+          <h1 class="hero-anim-2">Let's Check That Message Together</h1>
+          <p class="hero-lead hero-anim-3">
+            Paste any doubtful SMS, WhatsApp text, email, or link below to spot scam warning signs in plain language.
+          </p>
+          <p class="privacy-note hero-anim-3">
+            Everything stays in your browser—nothing you type is saved, shared, or opened.
+          </p>
+        </section>
+
+        <section class="card" data-reveal aria-labelledby="checker-form-heading">
+          <h2 id="checker-form-heading" class="sr-only">Message and Link Checker</h2>
+
+          <div class="mode-tabs" role="tablist" aria-label="Checker input mode">
+            <button
+              type="button"
+              role="tab"
+              id="mode-single-btn"
+              class="mode-tab"
+              data-mode="single"
+              aria-selected="true"
+            >
+              Single Message
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="mode-multi-btn"
+              class="mode-tab"
+              data-mode="multi"
+              aria-selected="false"
+            >
+              Multi-Message Chat
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="mode-ocr-btn"
+              class="mode-tab"
+              data-mode="ocr"
+              aria-selected="false"
+            >
+              Screenshot (OCR)
+            </button>
+          </div>
+
+          <div id="ocr-panel" class="ocr-panel hidden" aria-live="polite">
+            <label for="ocr-file-input" class="input-label">Upload a screenshot image (PNG, JPG, WebP)</label>
+            <input
+              type="file"
+              id="ocr-file-input"
+              class="ocr-file-input"
+              accept="image/*"
+            >
+            <p class="input-hint">
+              Your screenshot never leaves your device. Offline text recognition loads only when you upload or open Screenshot mode.
+            </p>
+            <div id="ocr-progress-track" class="meter-track hidden" style="margin-top: 0.6rem;">
+              <div id="ocr-progress-fill" class="meter-fill"></div>
+            </div>
+            <p id="ocr-status" class="input-hint" style="margin-top: 0.45rem;"></p>
+          </div>
+
+          <form id="checker-form" novalidate>
+            <label for="suspicious-input" id="input-mode-label" class="input-label">
+              Paste a suspicious message or link here
+            </label>
+            <textarea
+              id="suspicious-input"
+              class="input-textarea"
+              rows="6"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Paste a suspicious message or link here"
+            ></textarea>
+
+            <p class="input-hint">
+              Submitted links are never clickable. Scores (0–100) are only an indication, not a guarantee.
+            </p>
+
+            <div class="button-row">
+              <button type="submit" id="check-btn" class="btn btn-primary">Check Message</button>
+              <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+            </div>
+
+            <div class="sample-bar">
+              <span class="sample-label">Try a sample scam:</span>
+              <button type="button" class="btn-sample" data-sample="phishing">Fake Bank KYC SMS</button>
+              <button type="button" class="btn-sample" data-sample="digital_arrest">Digital Arrest Call</button>
+              <button type="button" class="btn-sample" data-sample="genuine_otp">Real Bank OTP</button>
+            </div>
+          </form>
+
+          <div id="input-feedback" class="input-feedback hidden" role="alert"></div>
+        </section>
+
+        <div id="results-section" class="results-section hidden" aria-live="polite"></div>
+
+        <aside class="tip-card" data-reveal aria-label="Daily safety tip">
+          <svg class="tip-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <span class="tip-label">Did you know?</span>
+            <p id="daily-tip-text" class="tip-text">
+              Real police, CBI, or courts in India never put anyone under 'digital arrest' on a video call—hang up right away if someone tries this.
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <p>
+          CyberGuard India is an educational awareness tool. Risk scores are indications based on known patterns.
+        </p>
+      </footer>
     </div>
-  </footer>
+  </div>
 </body>
 </html>

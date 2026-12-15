@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- how-it-works.html: Diagram of detection architecture & worked scoring example (loads shellEntry.js only) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works | CyberGuard India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3042'/%3E%3Cpath d='M32 10L12 18v15c0 13.5 8.5 25.5 20 29 11.5-3.5 20-15.5 20-29V18L32 10z' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script type="module" src="js/pages/shellEntry.js"></script>
+</head>
+<body data-page="how-it-works">
+  <header class="mobile-topbar">
+    <button type="button" id="menu-toggle-btn" class="menu-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="side-panel">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" /></svg>
+    </button>
+    <span class="mobile-brand-title">CyberGuard India</span>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="side-panel" class="side-panel" aria-label="Primary sidebar">
+      <div class="side-panel-top">
+        <a class="brand-link" href="index.html">
+          <svg class="brand-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>
+            <span class="brand-name">CyberGuard India</span>
+            <span class="brand-tagline">Spot scams calmly before you click or pay</span>
+          </span>
+        </a>
+        <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Close navigation menu">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="Main pages">
+        <a class="side-nav-link" href="index.html">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" stroke-linecap="round" /></svg>
+          <span>Check Message</span>
+        </a>
+        <a class="side-nav-link" href="awareness.html#phishing">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" /></svg>
+          <span>Phishing</span>
+        </a>
+        <a class="side-nav-link" href="awareness.html#digital-arrest">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+          <span>Digital Arrest Scams</span>
+        </a>
+        <a class="side-nav-link" href="awareness.html#malicious-apps">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><path d="M12 18h.01" stroke-linecap="round" /></svg>
+          <span>Malicious Apps</span>
+        </a>
+        <a class="side-nav-link" href="awareness.html#safety-tips">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" /><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>Safety Tips</span>
+        </a>
+        <a class="side-nav-link" href="help.html">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke-linecap="round" /><path d="M12 17h.01" stroke-linecap="round" /></svg>
+          <span>Get Help</span>
+        </a>
+      </nav>
+
+      <div class="side-panel-footer">
+        <a class="side-utility-link" href="learn.html">Learning Hub</a>
+        <a class="side-utility-link" href="quiz.html">Practice Quiz (10 Qs)</a>
+        <a class="side-utility-link" href="emergency.html">Safety Tools &amp; Emergency</a>
+        <a class="side-utility-link active" href="how-it-works.html" aria-current="page">How It Works &amp; Sources</a>
+        <a class="side-utility-link" href="test.html">Test Suite (20 Cases)</a>
+        <p class="side-helpline-note">
+          Fraud helpline: Call <strong>1930</strong> or report at <strong>cybercrime.gov.in</strong>
+        </p>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <main class="main-container page-enter">
+        <section class="card hero-card">
+          <div class="hero-bg-layer" aria-hidden="true">
+            <span class="hero-shape hero-shape-one"></span>
+            <span class="hero-shape hero-shape-two"></span>
+          </div>
+          <span class="hero-welcome hero-anim-1">Transparent Rule Engine</span>
+          <h1 class="hero-anim-2">How CyberGuard Checks Messages</h1>
+          <p class="hero-lead hero-anim-3">
+            Everything runs offline inside your browser in 5 explainable steps—no black-box AI, no servers, and no tracking.
+          </p>
+        </section>
+
+        <section class="card" data-reveal aria-label="Detection pipeline diagram">
+          <h2>5-Step Detection Pipeline</h2>
+          <div class="pipeline-grid">
+            <div class="pipeline-box"><strong>1. Input Text</strong><span>Your pasted SMS, WhatsApp text, or link stays in memory only.</span></div>
+            <div class="pipeline-box"><strong>2. Text Rules</strong><span><code>textRules.js</code> checks 6 weighted scam rule categories &amp; skips genuine OTP warning clauses.</span></div>
+            <div class="pipeline-box"><strong>3. URL Checks</strong><span><code>urlParser.js</code> splits URLs into protocol, subdomain, domain, path &amp; flags 8 tricks.</span></div>
+            <div class="pipeline-box"><strong>4. Point Scoring</strong><span><code>scoring.js</code> adds rule points + combo bonuses, capping total score at 100.</span></div>
+            <div class="pipeline-box"><strong>5. Result &amp; Advice</strong><span>Displays Low (0–29), Medium (30–59), or High (60–100) risk indication + actions.</span></div>
+          </div>
+        </section>
+
+        <section class="card" data-reveal aria-label="Worked point calculation">
+          <h2>Worked Example: Calculating Points</h2>
+          <div class="example-box">
+            <strong>Sample Input:</strong>
+            <code>"URGENT: Your SBI KYC is pending. Account will be blocked today. Update now at http://sbi-kyc-verify.xyz"</code>
+          </div>
+          <ul class="why-list" style="margin-top: 1rem;">
+            <li class="why-row"><span><strong>1. lookalike_domain</strong> — Domain uses <code>sbi-kyc-verify.xyz</code> instead of official <code>sbi.co.in</code></span><span class="why-points">+35 pts</span></li>
+            <li class="why-row"><span><strong>2. no_https</strong> — Link starts with unencrypted <code>http://</code></span><span class="why-points">+20 pts</span></li>
+            <li class="why-row"><span><strong>3. threats</strong> — Matched threat phrase <code>"account will be blocked"</code></span><span class="why-points">+20 pts</span></li>
+            <li class="why-row"><span><strong>4. urgency</strong> — Matched urgency cue <code>"URGENT"</code> / <code>"update now"</code></span><span class="why-points">+18 pts</span></li>
+            <li class="why-row why-row-total"><span>Total Risk Indication (35 + 20 + 20 + 18)</span><span class="why-points">93 / 100 (High Risk)</span></li>
+          </ul>
+          <div class="quiz-actions">
+            <a class="btn btn-primary" href="evaluation.html">Open Evaluation Page</a>
+            <a class="btn btn-secondary" href="sources.html">View Official Sources</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <p>CyberGuard India is an educational awareness tool. Scores are transparent rule sums, never guarantees.</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

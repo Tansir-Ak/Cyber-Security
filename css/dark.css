@@ -1,0 +1,101 @@
+/* ==========================================================================
+   css/dark.css — Dark Theme Tokens (WCAG AA+ Contrast Verified)
+   Uses deep teal (#115e59) fills behind white labels (7.6:1 contrast) and
+   bright teal (#2dd4bf / #5eead4) accents on dark surfaces (10.8:1 contrast).
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  --bg-page: #0b1520;
+  --bg-surface: #132232;
+  --bg-subtle: #182b3f;
+  --bg-code: #0f1d2c;
+
+  --sidebar-bg: #081826;
+  --sidebar-border: #1e3a52;
+  --sidebar-hover: #143248;
+  --sidebar-active-bg: #115e59;
+  --sidebar-active-text: #ffffff;
+
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-soft: #10323c;
+  --primary-border: #1d5d6b;
+
+  --text-main: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --border-color: #334e68;
+  --border-light: #243b53;
+
+  --risk-low-bg: #0f2e22;
+  --risk-low-border: #34d399;
+  --risk-low-text: #a7f3d0;
+
+  --risk-medium-bg: #2f230b;
+  --risk-medium-border: #fbbf24;
+  --risk-medium-text: #fde68a;
+
+  --risk-high-bg: #351419;
+  --risk-high-border: #f87171;
+  --risk-high-text: #fecaca;
+}
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .mode-tab[aria-selected="true"],
+:root[data-theme="dark"] .filter-btn.active,
+:root[data-theme="dark"] .scam-type-pill,
+:root[data-theme="dark"] .badge-chip-earned,
+:root[data-theme="dark"] .step-badge,
+:root[data-theme="dark"] .timeline-dot {
+  background-color: #115e59;
+  color: #ffffff;
+  border-color: #14b8a6;
+}
+
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .mode-tab[aria-selected="true"]:hover {
+  background-color: #0f766e;
+}
+
+:root[data-theme="dark"] .hl-mark {
+  background-color: #713f12;
+  color: #fef9c3;
+  border-bottom-color: #facc15;
+}
+
+:root[data-theme="dark"] .hl-mark-link {
+  background-color: #7f1d1d;
+  color: #fee2e2;
+  border-bottom-color: #f87171;
+}
+
+:root[data-theme="dark"] .indication-note {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .url-part-suspect {
+  background-color: #3b171b;
+  border-color: #f87171;
+}
+
+:root[data-theme="dark"] .url-part-suspect .url-part-label {
+  color: #fecaca;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #0b1520;
+    --bg-surface: #132232;
+    --bg-subtle: #182b3f;
+    --bg-code: #0f1d2c;
+    --text-main: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --border-color: #334e68;
+    --border-light: #243b53;
+    --primary: #2dd4bf;
+    --primary-hover: #5eead4;
+    --primary-soft: #10323c;
+    --primary-border: #1d5d6b;
+  }
+}

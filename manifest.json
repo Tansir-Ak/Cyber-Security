@@ -1,0 +1,17 @@
+{
+  "name": "CyberGuard India — Cyber Security Awareness",
+  "short_name": "CyberGuard",
+  "description": "Offline-ready cyber scam checker, simulator, quiz, and recovery checklist.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f9",
+  "theme_color": "#0f3042",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3042'/%3E%3Cpath d='M32 10L12 18v15c0 13.5 8.5 25.5 20 29 11.5-3.5 20-15.5 20-29V18L32 10z' fill='%232dd4bf'/%3E%3Cpath d='M25 32l5 5 10-10' fill='none' stroke='%230f3042' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "64x64 192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

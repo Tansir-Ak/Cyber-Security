@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<!-- awareness.html: Phishing, Digital Arrest Scams, Malicious Apps & Safety Tips guide -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Awareness &amp; Safety Tips | CyberGuard India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3042'/%3E%3Cpath d='M32 10L12 18v15c0 13.5 8.5 25.5 20 29 11.5-3.5 20-15.5 20-29V18L32 10z' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script type="module" src="js/pages/awarenessEntry.js"></script>
+</head>
+<body data-page="awareness">
+  <header class="mobile-topbar">
+    <button
+      type="button"
+      id="menu-toggle-btn"
+      class="menu-toggle-btn"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="side-panel"
+    >
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <span class="mobile-brand-title">CyberGuard India</span>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="side-panel" class="side-panel" aria-label="Primary sidebar">
+      <div class="side-panel-top">
+        <a class="brand-link" href="index.html">
+          <svg class="brand-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>
+            <span class="brand-name">CyberGuard India</span>
+            <span class="brand-tagline">Spot scams calmly before you click or pay</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          id="drawer-close-btn"
+          class="drawer-close-btn"
+          aria-label="Close navigation menu"
+        >
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="Main pages">
+        <a class="side-nav-link" href="index.html">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+          </svg>
+          <span>Check Message</span>
+        </a>
+
+        <a class="side-nav-link active" href="awareness.html#phishing" data-section="#phishing" aria-current="location">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" />
+          </svg>
+          <span>Phishing</span>
+        </a>
+
+        <a class="side-nav-link" href="awareness.html#digital-arrest" data-section="#digital-arrest">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Digital Arrest Scams</span>
+        </a>
+
+        <a class="side-nav-link" href="awareness.html#malicious-apps" data-section="#malicious-apps">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <path d="M12 18h.01" stroke-linecap="round" />
+          </svg>
+          <span>Malicious Apps</span>
+        </a>
+
+        <a class="side-nav-link" href="awareness.html#safety-tips" data-section="#safety-tips">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Safety Tips</span>
+        </a>
+
+        <a class="side-nav-link" href="help.html">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke-linecap="round" />
+            <path d="M12 17h.01" stroke-linecap="round" />
+          </svg>
+          <span>Get Help</span>
+        </a>
+      </nav>
+
+      <div class="side-panel-footer">
+        <a class="side-utility-link" href="learn.html">Learning Hub</a>
+        <a class="side-utility-link" href="quiz.html">Practice Quiz (10 Qs)</a>
+        <a class="side-utility-link" href="emergency.html">Safety Tools &amp; Emergency</a>
+        <a class="side-utility-link" href="how-it-works.html">How It Works &amp; Sources</a>
+        <a class="side-utility-link" href="test.html">Test Suite (20 Cases)</a>
+        <p class="side-helpline-note">
+          Fraud helpline: Call <strong>1930</strong> or report at <strong>cybercrime.gov.in</strong>
+        </p>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <main class="main-container page-enter">
+        <section class="card hero-card">
+          <div class="hero-bg-layer" aria-hidden="true">
+            <span class="hero-shape hero-shape-one"></span>
+            <span class="hero-shape hero-shape-two"></span>
+          </div>
+          <span class="hero-welcome hero-anim-1">Simple Guide for Everyday Users</span>
+          <h1 class="hero-anim-2">How Common Online Scams Work</h1>
+          <p class="hero-lead hero-anim-3">
+            Learn the warning signs behind phishing messages, fake digital arrest calls, and harmful phone apps—in plain words.
+          </p>
+        </section>
+
+        <article id="phishing" class="card section-card" data-reveal>
+          <div class="section-header">
+            <h2>
+              <svg class="warn-wiggle-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><path d="M12 9v4M12 17h.01" stroke-linecap="round" /></svg>
+              1. Phishing (Fake Messages &amp; Links)
+            </h2>
+            <span class="section-tag">Most Common</span>
+          </div>
+          <p class="section-summary">
+            Scammers pretend to be your bank, electricity office, courier, or tax portal so you rush and share your login or OTP.
+          </p>
+
+          <div class="two-col-grid">
+            <section class="mini-card">
+              <h3>Common Warning Signs</h3>
+              <ul class="clean-list">
+                <li><strong>Fake rush:</strong> "Act within 2 hours" or "KYC expires today".</li>
+                <li><strong>Threats:</strong> "Your account or SIM will be blocked".</li>
+                <li><strong>Asking for secrets:</strong> Requests for OTP, UPI PIN, CVV, or password.</li>
+                <li><strong>Tricky links:</strong> Strange spellings (<code>sbi-kyc.xyz</code>), <code>@</code> signs, or shortened links (<code>bit.ly</code>).</li>
+              </ul>
+            </section>
+
+            <section class="mini-card mini-card-accent">
+              <h3>What Helps You Stay Protected</h3>
+              <ul class="clean-list">
+                <li>Pause before tapping links in unexpected texts or emails.</li>
+                <li>Open your bank's official app or type the web address yourself.</li>
+                <li>Remember: <strong>UPI PIN is only for sending money</strong>, never for receiving cashback or refunds.</li>
+                <li>Paste doubtful messages into <a class="text-link" href="index.html">Check Message</a> first.</li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="example-box">
+            <strong>Look-alike examples (plain text):</strong>
+            <code>http://sbi-kyc-verify.xyz</code> or <code>https://hdfcbank.com@verify-user.top</code>
+          </div>
+        </article>
+
+        <article id="digital-arrest" class="card section-card" data-reveal>
+          <div class="section-header">
+            <h2>
+              <svg class="warn-wiggle-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><path d="M12 9v4M12 17h.01" stroke-linecap="round" /></svg>
+              2. Digital Arrest Scams
+            </h2>
+            <span class="section-tag">Video Call Extortion</span>
+          </div>
+          <p class="section-summary">
+            Callers wear fake uniforms on Skype or WhatsApp and claim a parcel or legal case is tied to your Aadhaar or phone number.
+          </p>
+
+          <div class="callout-calm">
+            <strong>Good to know:</strong> There is no such thing as a "digital arrest" in India. Real police, CBI, Customs, and courts never arrest or verify people over video calls or ask for money transfers.
+          </div>
+
+          <h3>How a Digital Arrest Scam Works (5-Step Script)</h3>
+          <div id="da-timeline" class="timeline-wrap">
+            <div class="timeline-track" aria-hidden="true">
+              <div class="timeline-progress"></div>
+            </div>
+            <ol class="timeline-list">
+              <li class="timeline-step" data-timeline-step="1">
+                <span class="timeline-dot" aria-hidden="true">1</span>
+                <div><strong>Unknown Call:</strong> Caller claims a courier parcel or SIM suspension needs urgent checking.</div>
+              </li>
+              <li class="timeline-step" data-timeline-step="2">
+                <span class="timeline-dot" aria-hidden="true">2</span>
+                <div><strong>Fake Officer:</strong> Transfers call to someone claiming to be CBI, NCB, or Cyber Police.</div>
+              </li>
+              <li class="timeline-step" data-timeline-step="3">
+                <span class="timeline-dot" aria-hidden="true">3</span>
+                <div><strong>Threat &amp; Panic:</strong> Shows a forged warrant linking your Aadhaar to money laundering.</div>
+              </li>
+              <li class="timeline-step" data-timeline-step="4">
+                <span class="timeline-dot" aria-hidden="true">4</span>
+                <div><strong>Video Call Custody:</strong> Forces you onto Skype/WhatsApp video and forbids telling family.</div>
+              </li>
+              <li class="timeline-step" data-timeline-step="5">
+                <span class="timeline-dot" aria-hidden="true">5</span>
+                <div><strong>Money Demand:</strong> Orders a "verification transfer" claiming RBI will refund it after checking.</div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="two-col-grid">
+            <section class="mini-card">
+              <h3>What Scammers Often Say</h3>
+              <ul class="clean-list">
+                <li>"We are calling from CBI, NCB, Customs, TRAI, or Police."</li>
+                <li>"An illegal FedEx or DHL parcel was found with your Aadhaar."</li>
+                <li>"Stay on video call—do not hang up or tell your family."</li>
+                <li>"Send money to a verification account to clear your name."</li>
+              </ul>
+            </section>
+
+            <section class="mini-card mini-card-accent">
+              <h3>What You Should Do</h3>
+              <ul class="clean-list">
+                <li><strong>Hang up right away.</strong> You do not have to stay on any call out of fear.</li>
+                <li>Never show ID cards, bank balances, or transfer money on a call.</li>
+                <li>Tell a family member, roommate, or friend immediately.</li>
+                <li>If you feel pressured, call <strong>1930</strong> or check with local police.</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+
+        <article id="malicious-apps" class="card section-card" data-reveal>
+          <div class="section-header">
+            <h2>3. Malicious Apps (Fake APKs &amp; Screen-Sharing)</h2>
+            <span class="section-tag">Phone Takeover</span>
+          </div>
+          <p class="section-summary">
+            Fraudsters send harmful Android files (<code>.apk</code>) or ask you to install remote-control apps so they can watch your screen and read OTPs.
+          </p>
+
+          <div class="two-col-grid">
+            <section class="mini-card">
+              <h3>Warning Signs</h3>
+              <ul class="clean-list">
+                <li>Files ending in <code>.apk</code> sent on WhatsApp or Telegram (like <code>RTO_Challan.apk</code>).</li>
+                <li>Download links outside Google Play Store or Apple App Store.</li>
+                <li>Phone prompts asking to allow <strong>"Install unknown apps"</strong>.</li>
+                <li>Callers asking you to install <strong>AnyDesk</strong> or <strong>TeamViewer</strong> and share a 9-digit code.</li>
+              </ul>
+            </section>
+
+            <section class="mini-card mini-card-accent">
+              <h3>Simple Precautions</h3>
+              <ul class="clean-list">
+                <li>Only install apps from official stores (Google Play or App Store).</li>
+                <li>Keep "Install unknown apps" turned OFF for chats and browsers.</li>
+                <li>Never share screen-sharing codes with callers or support numbers from ads.</li>
+                <li>If installed by mistake, turn off Wi-Fi/mobile data, uninstall it, and call your bank.</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+
+        <section id="safety-tips" class="card section-card" data-reveal>
+          <div class="section-header">
+            <h2>4. Everyday Safety Tips</h2>
+            <span class="section-tag">Quick Habits</span>
+          </div>
+          <p class="section-summary">
+            Six easy habits you can share with classmates, parents, and first-time smartphone users.
+          </p>
+
+          <div class="tips-grid">
+            <div class="tip-tile">
+              <h3>Pause Before Acting</h3>
+              <p>Urgent deadlines and scary warnings are meant to make you act before you think. Take a moment first.</p>
+            </div>
+
+            <div class="tip-tile">
+              <h3>Guard OTPs &amp; PINs</h3>
+              <p>Real banks never ask for your OTP, ATM PIN, CVV, or UPI PIN on calls, chats, or web links.</p>
+            </div>
+
+            <div class="tip-tile">
+              <h3>Check the Real Domain</h3>
+              <p>Look closely at the address before clicking—or better yet, type official bank or government sites yourself.</p>
+            </div>
+
+            <div class="tip-tile">
+              <h3>UPI PIN = Sending Only</h3>
+              <p>Nobody needs to scan a QR code or enter a UPI PIN to receive a refund, prize, or payment.</p>
+            </div>
+
+            <div class="tip-tile">
+              <h3>Talk to Someone You Trust</h3>
+              <p>If a caller tells you to keep quiet or stay on video, hang up and check with family or a friend.</p>
+            </div>
+
+            <div class="tip-tile">
+              <h3>Save 1930 in Your Phone</h3>
+              <p>Quick reporting to your bank and <strong>1930</strong> within the first few hours can help stop stolen transfers.</p>
+            </div>
+          </div>
+
+          <div class="button-row" style="margin-top: 1.25rem;">
+            <a class="btn btn-primary" href="index.html">Check a Message Now</a>
+            <a class="btn btn-secondary" href="quiz.html">Try the 10-Question Quiz</a>
+            <a class="btn btn-secondary" href="simulator.html">Digital Arrest Simulator</a>
+            <a class="btn btn-secondary" href="help.html">View Get Help Steps</a>
+          </div>
+        </section>
+
+        <section class="card section-card" data-reveal aria-labelledby="flip-heading">
+          <div class="section-header">
+            <h2 id="flip-heading">Scam Sign Flip Cards (Click or Press Enter to Flip)</h2>
+            <span class="section-tag">Quick Flashcards</span>
+          </div>
+          <div id="flip-cards-grid" class="flip-grid">
+            <button type="button" class="flip-card" aria-pressed="false">
+              <span class="flip-card-inner">
+                <span class="flip-face flip-front">
+                  <span class="flip-kicker">Warning Sign</span>
+                  <strong class="flip-title">"Account KYC locked today—tap link now!"</strong>
+                  <span class="flip-hint">Flip for what to do</span>
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="flip-kicker">What To Do</span>
+                  <span class="flip-answer">Ignore the SMS link and open your official bank app yourself to check KYC status.</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="flip-card" aria-pressed="false">
+              <span class="flip-card-inner">
+                <span class="flip-face flip-front">
+                  <span class="flip-kicker">Warning Sign</span>
+                  <strong class="flip-title">"Stay on Skype video call—you are under digital arrest"</strong>
+                  <span class="flip-hint">Flip for what to do</span>
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="flip-kicker">What To Do</span>
+                  <span class="flip-answer">Hang up right away and tell a parent or friend. Real officers never arrest over video calls.</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="flip-card" aria-pressed="false">
+              <span class="flip-card-inner">
+                <span class="flip-face flip-front">
+                  <span class="flip-kicker">Warning Sign</span>
+                  <strong class="flip-title">"Scan this QR code &amp; enter UPI PIN to receive refund"</strong>
+                  <span class="flip-hint">Flip for what to do</span>
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="flip-kicker">What To Do</span>
+                  <span class="flip-answer">Decline immediately. Your UPI PIN is strictly for sending money, never receiving refunds.</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="flip-card" aria-pressed="false">
+              <span class="flip-card-inner">
+                <span class="flip-face flip-front">
+                  <span class="flip-kicker">Warning Sign</span>
+                  <strong class="flip-title">"Download RTO_eChallan.apk on WhatsApp"</strong>
+                  <span class="flip-hint">Flip for what to do</span>
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="flip-kicker">What To Do</span>
+                  <span class="flip-answer">Never open .apk files sent over chats. Official challans appear only on parivahan.gov.in.</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <p>
+          CyberGuard India is an educational awareness tool. Risk scores are indications based on known patterns.
+        </p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
